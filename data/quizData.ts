@@ -712,6 +712,179 @@ export const quizContentExam: QuizData = {
 "explanation": "This statement accurately describes an area chart, which emphasizes volume and trends over time by filling the area under the line."
 }
 ]
+},
+{
+"section": "Section F: Distribution & Uncertainty Visualization",
+"questions": [
+    {
+      "id": 96,
+      "question": "What is the primary function of a histogram?",
+      "options": [
+        "To show relationships between two variables",
+        "To divide a sample into intervals (bins) and show the number of observations in each",
+        "To track a value over time",
+        "To compare parts of a whole"
+      ],
+      "answer": "To divide a sample into intervals (bins) and show the number of observations in each",
+      "explanation": "Histograms are used to visualize the distribution of numerical data by grouping numbers into ranges (bins) and showing the frequency of observations in each bin."
+    },
+    {
+      "id": 97,
+      "question": "A data distribution with a long tail to the right is described as:",
+      "options": [
+        "Left-skewed",
+        "Symmetric",
+        "Right-skewed",
+        "Bimodal"
+      ],
+      "answer": "Right-skewed",
+      "explanation": "A right-skewed (or positively skewed) distribution has a long tail extending to the right, indicating that most values are clustered on the left side."
+    },
+    {
+      "id": 98,
+      "question": "Which chart combines a bar chart for individual values in descending order and a line graph for the cumulative total?",
+      "options": [
+        "Histogram",
+        "Pareto Chart",
+        "Waterfall Chart",
+        "Gantt Chart"
+      ],
+      "answer": "Pareto Chart",
+      "explanation": "A Pareto chart is a compound chart that highlights the most significant factors among a set of variables, often following the 80/20 rule."
+    },
+    {
+      "id": 99,
+      "question": "Pyramid charts are a type of diverging bar chart typically used to visualize:",
+      "options": [
+        "Financial performance over time",
+        "Project timelines and tasks",
+        "Population-based metrics like age and gender distribution",
+        "Flows between different categories"
+      ],
+      "answer": "Population-based metrics like age and gender distribution",
+      "explanation": "Population pyramids are a classic example, showing the distribution of various age groups in a population, typically split by gender."
+    },
+    {
+      "id": 100,
+      "question": "What is the simplest way to visualize uncertainty or a margin of error on a chart?",
+      "options": [
+        "Error bars",
+        "Gradient fills",
+        "Dashed lines",
+        "Annotations"
+      ],
+      "answer": "Error bars",
+      "explanation": "Error bars are small markers on bar or line charts that denote the margin of error or confidence interval for a data point."
+    },
+    {
+      "id": 101,
+      "question": "In a standard box-and-whisker plot, what does the line inside the box represent?",
+      "options": [
+        "The mean",
+        "The mode",
+        "The median (50th percentile)",
+        "The interquartile range"
+      ],
+      "answer": "The median (50th percentile)",
+      "explanation": "The box in a box plot represents the interquartile range (IQR), and the line within it marks the median of the dataset."
+    },
+    {
+      "id": 102,
+      "question": "Which of these is NOT a standard component of a box-and-whisker plot?",
+      "options": [
+        "Median",
+        "Hinges (Quartiles)",
+        "Whiskers",
+        "Mean"
+      ],
+      "answer": "Mean",
+      "explanation": "A standard box plot displays the five-number summary: minimum, first quartile (Q1), median, third quartile (Q3), and maximum. It does not typically show the mean."
+    },
+    {
+      "id": 103,
+      "question": "A candlestick chart is similar to a box plot but is typically used to represent what type of data?",
+      "options": [
+        "Geographical data",
+        "Survey responses",
+        "Prices of stocks, bonds, and commodities over time",
+        "Network connections"
+      ],
+      "answer": "Prices of stocks, bonds, and commodities over time",
+      "explanation": "Candlestick charts show the high, low, open, and closing prices of a security for a specific period, making them essential in financial analysis."
+    },
+    {
+      "id": 104,
+      "question": "How does a violin plot provide more information than a box plot?",
+      "options": [
+        "It shows individual data points",
+        "It shows the estimated shape of the entire distribution using kernel densities",
+        "It includes the mean and standard deviation",
+        "It is always colored to show sentiment"
+      ],
+      "answer": "It shows the estimated shape of the entire distribution using kernel densities",
+      "explanation": "While a box plot shows summary statistics, a violin plot also shows the probability density of the data at different values, revealing details like bimodality."
+    },
+    {
+      "id": 105,
+      "question": "What is a ridgeline plot?",
+      "options": [
+        "A 3D plot for visualizing mountain terrain",
+        "A series of histograms or density plots for different groups, aligned on the same horizontal axis and overlapping vertically",
+        "A chart that only shows the highest and lowest points in a dataset",
+        "A line chart with color gradients"
+      ],
+      "answer": "A series of histograms or density plots for different groups, aligned on the same horizontal axis and overlapping vertically",
+      "explanation": "Ridgeline plots (also known as joyplots) are effective for comparing the distributions of a variable across multiple categories."
+    },
+    {
+      "id": 106,
+      "question": "Which plot 'jitters' data points to prevent overlap and ensure each point is visible?",
+      "options": [
+        "Strip plot",
+        "Beeswarm plot",
+        "Scatter plot",
+        "Dot plot"
+      ],
+      "answer": "Beeswarm plot",
+      "explanation": "A beeswarm plot is a one-dimensional scatter plot that adjusts the position of points to avoid overlap, creating a 'swarm' effect."
+    },
+    {
+      "id": 107,
+      "question": "What design technique uses uneven or 'sketchy' edges to communicate a sense of uncertainty or imprecision?",
+      "options": [
+        "Using a grayscale color palette",
+        "Applying a hand-drawn look",
+        "Increasing the chart's opacity",
+        "Adding 3D effects"
+      ],
+      "answer": "Applying a hand-drawn look",
+      "explanation": "The hand-drawn or sketchy aesthetic intentionally looks less precise, which can be useful for conveying that the data itself is an estimate or subject to uncertainty."
+    },
+    {
+      "id": 108,
+      "question": "A raincloud plot is a combination of which elements to provide a comprehensive view of the data distribution?",
+      "options": [
+        "A density plot, a box plot, and the raw data points (jitter plot)",
+        "A bar chart and a line graph",
+        "A pie chart and a histogram",
+        "A scatter plot and a heatmap"
+      ],
+      "answer": "A density plot, a box plot, and the raw data points (jitter plot)",
+      "explanation": "The raincloud plot combines multiple visualizations to give a rich view of the data, showing the overall distribution, summary statistics, and the individual data points."
+    },
+    {
+      "id": 109,
+      "question": "What type of chart displays data using numerical values where 'stems' are the leading digits and 'leaves' are the trailing digits?",
+      "options": [
+        "Dot Plot",
+        "Strip Plot",
+        "Stem-and-leaf plot",
+        "Heatmap"
+      ],
+      "answer": "Stem-and-leaf plot",
+      "explanation": "A stem-and-leaf plot is a method for presenting quantitative data in a graphical format, similar to a histogram, to assist in visualizing the shape of a distribution."
+    }
+]
 }
 ]
 };

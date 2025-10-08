@@ -1,8 +1,7 @@
-
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import type { Question } from './types';
 import { quizContentExam } from './data/quizData';
-import { SunIcon, MoonIcon, ShuffleIcon, CheckCircleIcon, XCircleIcon, SquareIcon, CheckSquareIcon } from './components/Icons';
+import { SunIcon, MoonIcon, ShuffleIcon, CheckCircleIcon, XCircleIcon, SquareIcon, CheckSquareIcon, XSquareIcon } from './components/Icons';
 
 type Theme = 'light' | 'dark';
 
@@ -181,22 +180,99 @@ export default function App() {
         />
 
         {isQuizFinished && (
-          <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700 text-center mb-6">
-            <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-200 mb-2">Quiz Complete!</h2>
-            <p className="text-xl text-slate-600 dark:text-slate-300 mb-4">
-              Your final score is <span className="font-bold text-indigo-600 dark:text-indigo-400">{score}</span> out of <span className="font-bold">{questions.length}</span>.
-            </p>
-            <div className="text-5xl font-extrabold text-indigo-500 dark:text-indigo-400 mb-6">
-              {questions.length > 0 ? Math.round((score / questions.length) * 100) : 0}%
+          <React.Fragment>
+            <div className="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-lg border border-slate-200 dark:border-slate-700 text-center mb-6">
+              <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-200 mb-2">Quiz Complete!</h2>
+              <p className="text-xl text-slate-600 dark:text-slate-300 mb-4">
+                Your final score is <span className="font-bold text-indigo-600 dark:text-indigo-400">{score}</span> out of <span className="font-bold">{questions.length}</span>.
+              </p>
+              <div className="text-5xl font-extrabold text-indigo-500 dark:text-indigo-400 mb-6">
+                {questions.length > 0 ? Math.round((score / questions.length) * 100) : 0}%
+              </div>
+              <button 
+                onClick={handleShuffle}
+                className="bg-indigo-600 text-white font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-800 transition-transform transform hover:scale-105 flex items-center justify-center mx-auto"
+              >
+                <ShuffleIcon className="w-5 h-5 mr-2" />
+                Take Again
+              </button>
             </div>
-            <button 
-              onClick={handleShuffle}
-              className="bg-indigo-600 text-white font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-800 transition-transform transform hover:scale-105 flex items-center justify-center mx-auto"
-            >
-              <ShuffleIcon className="w-5 h-5 mr-2" />
-              Take Again
-            </button>
-          </div>
+
+            <div className="mt-10">
+                <h3 className="text-2xl font-bold text-center mb-6 text-slate-800 dark:text-slate-200">Review Answers</h3>
+                <div className="space-y-6">
+                    {questions.map((q, index) => {
+                        const userAnswer = userAnswers[q.id];
+                        const isMultiChoice = Array.isArray(q.answer);
+
+                        const isQuestionCorrect = () => {
+                            if (userAnswer === undefined || (isMultiChoice && (userAnswer as string[]).length === 0)) return false;
+                            if (isMultiChoice) {
+                                return JSON.stringify((q.answer as string[]).sort()) === JSON.stringify(((userAnswer as string[])).sort());
+                            }
+                            return userAnswer === q.answer;
+                        };
+                        const wasCorrect = isQuestionCorrect();
+                        const wasAnswered = userAnswer !== undefined && (!isMultiChoice || (userAnswer as string[]).length > 0);
+
+                        return (
+                            <div key={q.id} className={`bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md border-l-4 ${
+                                wasAnswered ? (wasCorrect ? 'border-green-500' : 'border-red-500') : 'border-slate-300 dark:border-slate-600'
+                            }`}>
+                                <div className="flex items-start">
+                                    <span className={`w-7 h-7 rounded-full flex items-center justify-center font-bold mr-4 flex-shrink-0 ${
+                                        wasAnswered ? (wasCorrect ? 'bg-green-500 text-white' : 'bg-red-500 text-white') : 'bg-slate-300 dark:bg-slate-600 text-slate-700 dark:text-slate-200'
+                                    }`}>{index + 1}</span>
+                                    <p className="text-lg font-semibold text-slate-900 dark:text-slate-100">{q.question}</p>
+                                </div>
+                                
+                                <div className="space-y-3 mt-4 pl-11">
+                                    {q.options.map(option => {
+                                        const isCorrectOption = isMultiChoice ? q.answer.includes(option) : q.answer === option;
+                                        const isSelectedByUser = isMultiChoice ? ((userAnswer as string[]) || []).includes(option) : userAnswer === option;
+
+                                        let optionClasses = "flex items-center p-3 rounded-lg border text-left ";
+                                        let icon;
+
+                                        if (isCorrectOption) {
+                                            optionClasses += "bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-700 text-slate-800 dark:text-slate-200";
+                                            icon = isMultiChoice 
+                                                ? <CheckSquareIcon className="w-6 h-6 mr-3 text-green-600" />
+                                                : <CheckCircleIcon className="w-6 h-6 mr-3 text-green-600" />;
+                                        } else if (isSelectedByUser && !isCorrectOption) {
+                                            optionClasses += "bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-700 text-slate-800 dark:text-slate-200 line-through";
+                                            icon = isMultiChoice
+                                                ? <XSquareIcon className="w-6 h-6 mr-3 text-red-600" />
+                                                : <XCircleIcon className="w-6 h-6 mr-3 text-red-600" />;
+                                        } else {
+                                            optionClasses += "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400";
+                                            icon = isMultiChoice 
+                                                ? <SquareIcon className="w-6 h-6 mr-3 text-slate-400" />
+                                                : <div className="w-5 h-5 mr-[14px] ml-[2px] rounded-full border-2 border-slate-400 flex-shrink-0"></div>;
+                                        }
+                                        
+                                        return (
+                                            <div key={option} className={optionClasses}>
+                                                {icon}
+                                                <span className="flex-1">{option}</span>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+
+                                {q.explanation && (
+                                    <div className="mt-4 p-4 rounded-lg bg-slate-100 dark:bg-slate-700/50 pl-11">
+                                        <p className="text-slate-600 dark:text-slate-300">
+                                            <span className="font-bold">Explanation: </span>{q.explanation}
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+          </React.Fragment>
         )}
 
         {!isQuizFinished && currentQuestion && (
@@ -264,7 +340,7 @@ export default function App() {
                                             {isAnswered && q.answer === option && <CheckCircleIcon className="text-green-500 w-6 h-6" />}
                                             {isAnswered && isSelectedOption && q.answer !== option && <XCircleIcon className="text-red-500 w-6 h-6" />}
                                             {!isAnswered && <div className="w-5 h-5 rounded-full border-2 border-slate-400 dark:border-slate-500"></div>}
-                                            {isAnswered && !isSelectedOption && <div className="w-5 h-5 rounded-full border-2 border-slate-400 dark:border-slate-500 opacity-70"></div>}
+                                            {isAnswered && !isSelectedOption && q.answer !== option && <div className="w-5 h-5 rounded-full border-2 border-slate-400 dark:border-slate-500 opacity-70"></div>}
                                         </>
                                     )}
                                     </div>
