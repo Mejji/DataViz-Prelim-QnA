@@ -1,7 +1,8 @@
+
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import type { Question } from './types';
 import { quizContentExam } from './data/quizData';
-import { SunIcon, MoonIcon, ShuffleIcon, CheckCircleIcon, XCircleIcon } from './components/Icons';
+import { SunIcon, MoonIcon, ShuffleIcon, CheckCircleIcon, XCircleIcon, SquareIcon, CheckSquareIcon } from './components/Icons';
 
 type Theme = 'light' | 'dark';
 
@@ -46,7 +47,7 @@ export default function App() {
   const allSections = useMemo(() => quizContentExam.quiz.map(s => s.section), []);
   const [selectedSections, setSelectedSections] = useState<string[]>(allSections);
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [userAnswers, setUserAnswers] = useState<Record<number, string>>({});
+  const [userAnswers, setUserAnswers] = useState<Record<number, string | string[]>>({});
   const [quizKey, setQuizKey] = useState<number>(0);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [isQuizFinished, setIsQuizFinished] = useState(false);
@@ -83,8 +84,21 @@ export default function App() {
   };
   
   const handleAnswer = (questionId: number, selectedOption: string) => {
-    if (userAnswers[questionId]) return; // Prevent changing answer
-    setUserAnswers(prev => ({ ...prev, [questionId]: selectedOption }));
+    const question = questions.find(q => q.id === questionId);
+    if (!question) return;
+
+    const isMultiChoice = Array.isArray(question.answer);
+
+    if (isMultiChoice) {
+      const currentAnswers = (userAnswers[questionId] as string[] | undefined) || [];
+      const newAnswers = currentAnswers.includes(selectedOption)
+        ? currentAnswers.filter(a => a !== selectedOption)
+        : [...currentAnswers, selectedOption];
+      setUserAnswers(prev => ({ ...prev, [questionId]: newAnswers }));
+    } else {
+      if (userAnswers[questionId]) return; // Prevent changing single choice answer
+      setUserAnswers(prev => ({ ...prev, [questionId]: selectedOption }));
+    }
   };
 
   const handleNext = () => {
@@ -103,18 +117,36 @@ export default function App() {
 
   const { score, answeredCount } = useMemo(() => {
     let correct = 0;
-    const answered = Object.keys(userAnswers).length;
+    
+    const answeredIds = Object.keys(userAnswers).filter(id => {
+        const answer = userAnswers[Number(id)];
+        return Array.isArray(answer) ? answer.length > 0 : !!answer;
+    });
 
-    for (const questionId in userAnswers) {
+    for (const questionId of answeredIds) {
       const question = questions.find(q => q.id === Number(questionId));
-      if (question && question.answer === userAnswers[questionId]) {
-        correct++;
+      const userAnswer = userAnswers[Number(questionId)];
+
+      if (question && userAnswer) {
+        if (Array.isArray(question.answer)) {
+            const correctAnswer = [...question.answer].sort();
+            const givenAnswer = [...(userAnswer as string[])].sort();
+            if (JSON.stringify(correctAnswer) === JSON.stringify(givenAnswer)) {
+                correct++;
+            }
+        } else {
+            if (question.answer === userAnswer) {
+                correct++;
+            }
+        }
       }
     }
-    return { score: correct, answeredCount: answered };
+    return { score: correct, answeredCount: answeredIds.length };
   }, [userAnswers, questions]);
 
   const currentQuestion = questions[currentQuestionIndex];
+  
+  const isNextDisabled = !currentQuestion || !userAnswers[currentQuestion.id] || (Array.isArray(userAnswers[currentQuestion.id]) && (userAnswers[currentQuestion.id] as string[]).length === 0);
 
   return (
     <div className="min-h-screen text-slate-800 dark:text-slate-200 transition-colors duration-300 font-sans">
@@ -173,9 +205,12 @@ export default function App() {
                     {(() => {
                         const q = currentQuestion;
                         const index = currentQuestionIndex;
+                        const isMultiChoice = Array.isArray(q.answer);
                         const userAnswer = userAnswers[q.id];
                         const isAnswered = userAnswer !== undefined;
-                        const isCorrect = userAnswer === q.answer;
+                        const isCorrect = isMultiChoice 
+                            ? JSON.stringify((q.answer as string[]).sort()) === JSON.stringify(((userAnswer as string[]) || []).sort())
+                            : userAnswer === q.answer;
 
                         return (
                         <>
@@ -189,31 +224,49 @@ export default function App() {
                             
                             <div className="space-y-3">
                             {q.options.map(option => {
-                                const isSelectedOption = userAnswer === option;
-                                const isCorrectOption = q.answer === option;
+                                const isSelectedOption = isMultiChoice 
+                                    ? ((userAnswer as string[]) || []).includes(option)
+                                    : userAnswer === option;
 
                                 let optionClasses = "flex items-center p-4 rounded-lg border-2 transition-all duration-200";
                                 
-                                if (isAnswered) {
-                                optionClasses += " cursor-not-allowed";
-                                if (isCorrectOption) {
-                                    optionClasses += " border-green-500 bg-green-50 dark:bg-green-900/30";
-                                } else if (isSelectedOption) {
-                                    optionClasses += " border-red-500 bg-red-50 dark:bg-red-900/30";
+                                if (isMultiChoice) {
+                                    optionClasses += " cursor-pointer";
+                                    if (isSelectedOption) {
+                                        optionClasses += " border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30";
+                                    } else {
+                                        optionClasses += " border-slate-300 dark:border-slate-600 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/20";
+                                    }
                                 } else {
-                                    optionClasses += " border-slate-300 dark:border-slate-600 opacity-70";
-                                }
-                                } else {
-                                optionClasses += " cursor-pointer border-slate-300 dark:border-slate-600 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/20";
+                                    if (isAnswered) {
+                                        optionClasses += " cursor-not-allowed";
+                                        if (q.answer === option) {
+                                            optionClasses += " border-green-500 bg-green-50 dark:bg-green-900/30";
+                                        } else if (isSelectedOption) {
+                                            optionClasses += " border-red-500 bg-red-50 dark:bg-red-900/30";
+                                        } else {
+                                            optionClasses += " border-slate-300 dark:border-slate-600 opacity-70";
+                                        }
+                                    } else {
+                                        optionClasses += " cursor-pointer border-slate-300 dark:border-slate-600 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/20";
+                                    }
                                 }
 
                                 return (
                                 <div key={option} onClick={() => handleAnswer(q.id, option)} className={optionClasses}>
                                     <div className="w-6 h-6 flex-shrink-0 mr-4">
-                                    {isAnswered && isCorrectOption && <CheckCircleIcon className="text-green-500 w-6 h-6" />}
-                                    {isAnswered && isSelectedOption && !isCorrectOption && <XCircleIcon className="text-red-500 w-6 h-6" />}
-                                    {!isAnswered && <div className="w-5 h-5 rounded-full border-2 border-slate-400 dark:border-slate-500"></div>}
-                                    {isAnswered && !isSelectedOption && !isCorrectOption && <div className="w-5 h-5 rounded-full border-2 border-slate-400 dark:border-slate-500"></div>}
+                                    {isMultiChoice ? (
+                                        isSelectedOption 
+                                            ? <CheckSquareIcon className="text-indigo-600 dark:text-indigo-400 w-6 h-6" /> 
+                                            : <SquareIcon className="text-slate-400 dark:text-slate-500 w-6 h-6" />
+                                    ) : (
+                                        <>
+                                            {isAnswered && q.answer === option && <CheckCircleIcon className="text-green-500 w-6 h-6" />}
+                                            {isAnswered && isSelectedOption && q.answer !== option && <XCircleIcon className="text-red-500 w-6 h-6" />}
+                                            {!isAnswered && <div className="w-5 h-5 rounded-full border-2 border-slate-400 dark:border-slate-500"></div>}
+                                            {isAnswered && !isSelectedOption && <div className="w-5 h-5 rounded-full border-2 border-slate-400 dark:border-slate-500 opacity-70"></div>}
+                                        </>
+                                    )}
                                     </div>
                                     <span className="text-slate-700 dark:text-slate-300">{option}</span>
                                 </div>
@@ -221,14 +274,14 @@ export default function App() {
                             })}
                             </div>
 
-                            {isAnswered && !isCorrect && (
+                            {isAnswered && !isMultiChoice && !isCorrect && (
                             <div className="mt-4 p-4 rounded-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800">
                                 <p className="font-semibold text-red-800 dark:text-red-200">
                                 <span className="font-bold">Correct Answer: </span>{q.answer}
                                 </p>
                             </div>
                             )}
-                            {isAnswered && q.explanation && (
+                            {isAnswered && !isMultiChoice && q.explanation && (
                             <div className="mt-4 p-4 rounded-lg bg-slate-100 dark:bg-slate-700/50">
                                 <p className="text-slate-600 dark:text-slate-300">
                                 <span className="font-bold">Explanation: </span>{q.explanation}
@@ -253,7 +306,7 @@ export default function App() {
                     </span>
                     <button 
                         onClick={handleNext} 
-                        disabled={!userAnswers[currentQuestion.id]}
+                        disabled={isNextDisabled}
                         className="bg-indigo-600 text-white font-semibold px-6 py-2 rounded-lg shadow-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-slate-900 transition-colors"
                         aria-label="Next question"
                     >

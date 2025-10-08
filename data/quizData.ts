@@ -110,6 +110,58 @@ export const quizContentExam: QuizData = {
 "options": ["Normalization", "Standardization", "Log Transform", "Encoding"],
 "answer": "Standardization",
 "explanation": "Standardization uses z-score transformation to center data and preserve its shape."
+},
+{
+"id": 89,
+"question": "What is the correct order of the 5 stages in the paradigm of EDA (Exploratory Data Analysis)?",
+"options": [
+  "Problem, Data, Analysis, Model, Conclusion",
+  "Data, Problem, Analysis, Model, Conclusion",
+  "Problem, Data, Model, Analysis, Conclusion",
+  "Problem, Analysis, Data, Model, Conclusion"
+],
+"answer": "Problem, Data, Analysis, Model, Conclusion",
+"explanation": "The EDA paradigm follows the sequence: defining the Problem, gathering Data, performing Analysis, building a Model, and drawing a Conclusion."
+},
+{
+"id": 90,
+"question": "A researcher is analyzing exam scores of 100 students. Most scores are clustered between 70 and 85, but three students scored above 98, and one student scored 30. The researcher notices that the mean is much higher than the majority of the scores. Which measure of central tendency would provide the most accurate representation of the 'typical' student performance in this case, and why?",
+"options": [
+  "Standard deviation, because it measures data spread.",
+  "Range, because it shows the difference between highest and lowest scores.",
+  "Median, because it reduces the influence of extreme values.",
+  "Mode, because it emphasizes the most frequent score."
+],
+"answer": "Median, because it reduces the influence of extreme values.",
+"explanation": "The median is robust to outliers and provides a better measure of central tendency for skewed data."
+},
+{
+"id": 92,
+"question": "What is the correct order of the 5 stages in the paradigm of Classical Data Analysis?",
+"options": [
+  "Problem, Data, Model, Analysis, Conclusion",
+  "Problem, Data, Analysis, Model, Conclusion",
+  "Model, Problem, Data, Analysis, Conclusion",
+  "Data, Model, Problem, Analysis, Conclusion"
+],
+"answer": "Problem, Data, Model, Analysis, Conclusion",
+"explanation": "The Classical Data Analysis paradigm follows the sequence: defining the Problem, gathering Data, imposing a Model, performing Analysis, and drawing a Conclusion."
+},
+{
+"id": 95,
+"question": "Which of the following is/are the goal/s of EDA?",
+"options": [
+  "uncover underlying structure",
+  "fit into a given model",
+  "test underlying assumptions",
+  "detect outliers"
+],
+"answer": [
+  "uncover underlying structure",
+  "test underlying assumptions",
+  "detect outliers"
+],
+"explanation": "The primary goals of Exploratory Data Analysis (EDA) are to uncover the underlying structure of the data, test assumptions, and detect outliers and anomalies."
 }
 ]
 },
@@ -220,6 +272,27 @@ export const quizContentExam: QuizData = {
 "options": ["Effectiveness", "Expressiveness", "Context", "Accuracy"],
 "answer": "Effectiveness",
 "explanation": "Effectiveness improves speed and accuracy of viewer comprehension."
+},
+{
+"id": 81,
+"question": "In a dashboard, a set of icons represents different system functions. The icons are evenly sized and use the same color. However, those placed close to each other are naturally perceived as belonging to the same functional group, even though no boundary lines are drawn. This perceptual tendency is best explained by which Gestalt principle?",
+"options": ["Closure", "Continuity", "Proximity", "Similarity"],
+"answer": "Proximity",
+"explanation": "The principle of Proximity states that objects that are close to one another are perceived as a group."
+},
+{
+"id": 84,
+"question": "An infographic on global trade uses circles of different colors to represent countries. Countries that belong to the same trade bloc are given the same color, while others are different. Even though the circles are scattered across the chart, viewers naturally group together the ones with the same color. This perceptual tendency is best explained by which Gestalt principle?",
+"options": ["Proximity", "Continuity", "Closure", "Similarity"],
+"answer": "Similarity",
+"explanation": "The principle of Similarity states that objects that share visual characteristics (like color, shape, or size) are perceived as being related."
+},
+{
+"id": 91,
+"question": "This is a basic Data Visualization Principle which focuses on effect of fancy gauges and labels that can affect the clarity of the visuals.",
+"options": ["Keep your audience in mind.", "Use Clear Axis Labels and Numbers", "Choose the right colors", "Provide Context"],
+"answer": "Use Clear Axis Labels and Numbers",
+"explanation": "Using clear and straightforward axis labels and numbers is crucial for clarity, avoiding confusion caused by overly decorative or complex visual elements."
 }
 ]
 },
@@ -330,6 +403,42 @@ export const quizContentExam: QuizData = {
 "options": ["To manipulate data for better interpretability", "To remove labels", "To randomize results", "To hide patterns"],
 "answer": "To manipulate data for better interpretability",
 "explanation": "Transformations enhance visualization and modeling by adjusting scale or distribution."
+},
+{
+"id": 82,
+"question": "Which of the following is NOT a Tableau field data type?",
+"options": ["Number", "Boolean", "String", "Float"],
+"answer": "Float",
+"explanation": "Float is not a Tableau field data type. The common data types are: String, Number/Integer, Date, Date & Time, Boolean, Geographic, and Cluster/Mixed values."
+},
+{
+"id": 86,
+"question": "Which of the following are associated statistics for Factor Analysis?",
+"options": ["Bartlett's test of sphericity", "Partial Least Squares", "Hyperbox", "Correlation Matrix"],
+"answer": ["Bartlett's test of sphericity", "Correlation Matrix"],
+"explanation": "Both Bartlett's test of sphericity and the Correlation Matrix are key statistics used in Factor Analysis to assess the suitability of the data for factor reduction."
+},
+{
+"id": 88,
+"question": "This is a plot of the eigenvalues against the number of factors in order of extraction.",
+"options": ["Communality", "Factor scores", "KMO", "scree plot"],
+"answer": "scree plot",
+"explanation": "A scree plot is a graphical tool used in factor analysis to determine the number of factors to retain by plotting eigenvalues in descending order."
+},
+{
+"id": 93,
+"question": "Principal Component Analysis can be used to",
+"options": [
+  "Find patterns in high-dimensional data",
+  "Determine data distribution",
+  "Reduce number of dimensions in data",
+  "Find an anomaly"
+],
+"answer": [
+  "Find patterns in high-dimensional data",
+  "Reduce number of dimensions in data"
+],
+"explanation": "PCA is primarily used for dimensionality reduction and identifying patterns (principal components) in high-dimensional datasets."
 }
 ]
 },
@@ -465,6 +574,18 @@ export const quizContentExam: QuizData = {
 "question": "You are conducting a data-driven investigation for a public health issue. How can you apply the lessons learned from Dr. John Snow's approach, including data collection, analysis, visualization, and storytelling, to effectively communicate your findings and inspire action?",
 "options": ["Combine accurate data collection, careful analysis, impactful visualizations, and engaging storytelling to convey insights and inspire action", "Use only statistical techniques for analysis, avoiding hands-on approaches", "Provide raw data without any additional context to maintain objectivity", "Create visualizations without considering the narrative aspect of the data"],
 "answer": "Combine accurate data collection, careful analysis, impactful visualizations, and engaging storytelling to convey insights and inspire action"
+},
+{
+"id": 85,
+"question": "Creating a fantastic data story is like making a great sandwich. What are the must-have ingredients?",
+"options": [
+  "You only need the data bread – because carbs are key.",
+  "Load it up with colorful veggies – visuals are everything.",
+  "A delicious tale between two slices of narrative – who needs data or visuals?",
+  "The secret sauce is in combining data, visuals, and a sprinkle of storytelling."
+],
+"answer": "The secret sauce is in combining data, visuals, and a sprinkle of storytelling.",
+"explanation": "A compelling data story requires a combination of accurate data, engaging visuals, and a clear narrative to be effective."
 }
 ]
 },
@@ -575,6 +696,20 @@ export const quizContentExam: QuizData = {
 "options": ["Clarity over complexity, insight over aesthetics", "Aesthetics before clarity", "Quantity over quality", "Color over accuracy"],
 "answer": "Clarity over complexity, insight over aesthetics",
 "explanation": "Effective design prioritizes clear insight communication rather than decoration."
+},
+{
+"id": 83,
+"question": "Line chart is one of the most familiar data visualizations for showing categorical comparisons.",
+"options": ["True", "False"],
+"answer": "False",
+"explanation": "Line charts are best for showing trends over time. Bar charts are better for categorical comparisons."
+},
+{
+"id": 94,
+"question": "Area charts are line graphs with the area below the line filled in which gives the series more visual weight.",
+"options": ["True", "False"],
+"answer": "True",
+"explanation": "This statement accurately describes an area chart, which emphasizes volume and trends over time by filling the area under the line."
 }
 ]
 }
